@@ -1,5 +1,6 @@
 const elements = {
   form: document.querySelector("#activityForm"),
+  expenseForm: document.querySelector("#expenseForm"),
   activityType: document.querySelector("#activityType"),
   activityName: document.querySelector("#activityName"),
   activityQuantity: document.querySelector("#activityQuantity"),
@@ -7,6 +8,12 @@ const elements = {
   activityDate: document.querySelector("#activityDate"),
   activityResponsible: document.querySelector("#activityResponsible"),
   activityNote: document.querySelector("#activityNote"),
+  expenseName: document.querySelector("#expenseName"),
+  expenseAmount: document.querySelector("#expenseAmount"),
+  expenseCategory: document.querySelector("#expenseCategory"),
+  expenseDate: document.querySelector("#expenseDate"),
+  expenseResponsible: document.querySelector("#expenseResponsible"),
+  expenseNote: document.querySelector("#expenseNote"),
   tableBody: document.querySelector("#activityTableBody"),
   emptyState: document.querySelector("#emptyState"),
   searchInput: document.querySelector("#searchInput"),
@@ -31,6 +38,15 @@ const FORM_FIELD_IDS = [
   "activityNote"
 ];
 
+const EXPENSE_FIELD_IDS = [
+  "expenseName",
+  "expenseAmount",
+  "expenseCategory",
+  "expenseDate",
+  "expenseResponsible",
+  "expenseNote"
+];
+
 function formatCurrency(value) {
   return new Intl.NumberFormat(APP_CONFIG.currencyLocale, {
     style: "currency",
@@ -52,6 +68,17 @@ function getFormData() {
     date: elements.activityDate.value,
     responsible: elements.activityResponsible.value,
     note: elements.activityNote.value
+  };
+}
+
+function getExpenseFormData() {
+  return {
+    name: elements.expenseName.value,
+    amount: elements.expenseAmount.value,
+    category: elements.expenseCategory.value,
+    date: elements.expenseDate.value,
+    responsible: elements.expenseResponsible.value,
+    note: elements.expenseNote.value
   };
 }
 
@@ -79,7 +106,15 @@ function clearErrors() {
   document.querySelectorAll(".field-error").forEach((item) => {
     item.textContent = "";
   });
-  FORM_FIELD_IDS.forEach((fieldId) => setFieldInvalidState(fieldId, false));
+  [...FORM_FIELD_IDS, ...EXPENSE_FIELD_IDS].forEach((fieldId) => setFieldInvalidState(fieldId, false));
+}
+
+function clearExpenseErrors() {
+  EXPENSE_FIELD_IDS.forEach((fieldId) => {
+    const errorElement = getFieldErrorElement(fieldId);
+    if (errorElement) errorElement.textContent = "";
+    setFieldInvalidState(fieldId, false);
+  });
 }
 
 function clearFieldError(fieldId) {
@@ -110,6 +145,11 @@ function focusFirstError(errors) {
 function resetForm() {
   elements.form.reset();
   clearErrors();
+}
+
+function resetExpenseForm() {
+  elements.expenseForm.reset();
+  clearExpenseErrors();
 }
 
 function getFilteredActivities() {
@@ -188,6 +228,8 @@ function renderApp() {
 }
 
 function setSystemStatus(type, title, text) {
+  if (!elements.statusDot || !elements.statusTitle || !elements.statusText) return;
+
   elements.statusDot.className = "status-dot";
   if (type !== "ok") elements.statusDot.classList.add(type);
   elements.statusTitle.textContent = title;
@@ -211,11 +253,15 @@ function initFormConstraints() {
   elements.activityQuantity.min = "0.01";
   elements.activityQuantity.step = "0.01";
   elements.activityQuantity.inputMode = "decimal";
+  elements.expenseDate.max = maxDate;
+  elements.expenseAmount.min = "1";
+  elements.expenseAmount.step = "1";
+  elements.expenseAmount.inputMode = "decimal";
 }
 
 function handleFieldEdit(event) {
   const fieldId = event.target && event.target.id;
-  if (!FORM_FIELD_IDS.includes(fieldId)) return;
+  if (!FORM_FIELD_IDS.includes(fieldId) && !EXPENSE_FIELD_IDS.includes(fieldId)) return;
 
   clearFieldError(fieldId);
 }

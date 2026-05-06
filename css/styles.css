@@ -56,10 +56,7 @@ body.dark {
 .brand small { display: block; opacity: .82; margin-top: 2px; }
 
 .hero-content {
-  display: grid;
-  grid-template-columns: minmax(0, 1.5fr) 360px;
-  gap: 32px;
-  align-items: center;
+  display: block;
   padding-top: 58px;
 }
 
@@ -141,6 +138,17 @@ main { padding: 34px clamp(18px, 4vw, 64px) 60px; }
 .toolbar { gap: 10px; flex-wrap: wrap; }
 
 .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.expense-panel {
+  border-color: rgba(181, 138, 79, 0.55);
+}
+.expense-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.expense-grid label:last-child {
+  grid-column: span 2;
+}
 label { display: grid; gap: 7px; font-weight: 800; color: var(--text); }
 input, select, textarea {
   width: 100%;

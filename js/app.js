@@ -32,6 +32,34 @@ function handleSubmit(event) {
   setSystemStatus("ok", "Actividad guardada", "El registro se guardó y el dashboard fue actualizado.");
 }
 
+function handleExpenseSubmit(event) {
+  event.preventDefault();
+  const formData = getExpenseFormData();
+  const result = validateExpense(formData);
+
+  if (APP_CONFIG.debugMode) {
+    console.group("Envio de gasto");
+    console.log("Datos capturados:", formData);
+    console.log("Resultado de validacion:", result);
+    console.groupEnd();
+  }
+
+  if (!result.isValid) {
+    clearExpenseErrors();
+    showErrors(result.errors);
+    const firstField = Object.keys(result.errors)[0];
+    if (firstField) document.querySelector(`#${firstField}`)?.focus();
+    setSystemStatus("warning", "Gasto pendiente", "Corrige los campos marcados en el formulario de gastos.");
+    return;
+  }
+
+  const expense = createActivityFromForm(result.value);
+  addActivity(expense);
+  resetExpenseForm();
+  renderApp();
+  setSystemStatus("ok", "Gasto guardado", "El gasto se sumo al dashboard y quedo en la tabla de registros.");
+}
+
 function handleTableClick(event) {
   const deleteButton = event.target.closest("[data-delete-id]");
   if (!deleteButton) return;
@@ -46,7 +74,11 @@ function bindEvents() {
   elements.form.addEventListener("submit", handleSubmit);
   elements.form.addEventListener("input", handleFieldEdit);
   elements.form.addEventListener("change", handleFieldEdit);
+  elements.expenseForm.addEventListener("submit", handleExpenseSubmit);
+  elements.expenseForm.addEventListener("input", handleFieldEdit);
+  elements.expenseForm.addEventListener("change", handleFieldEdit);
   document.querySelector("#btnResetForm").addEventListener("click", resetForm);
+  document.querySelector("#btnResetExpenseForm").addEventListener("click", resetExpenseForm);
   elements.tableBody.addEventListener("click", handleTableClick);
   elements.searchInput.addEventListener("input", renderTable);
   elements.filterType.addEventListener("change", renderTable);
@@ -67,12 +99,6 @@ function bindEvents() {
     renderApp();
     setSystemStatus("warning", "Datos eliminados", "La base local quedó vacía.");
   });
-
-  document.querySelector("#btnSystemCheck").addEventListener("click", systemCheck);
-  document.querySelector("#btnConsoleTable").addEventListener("click", showConsoleTable);
-  document.querySelector("#btnValidationTest").addEventListener("click", validationTest);
-  document.querySelector("#btnLocalStorage").addEventListener("click", inspectLocalStorage);
-  document.querySelector("#btnControlledError").addEventListener("click", simulateControlledError);
 
   document.querySelector("#btnToggleTheme").addEventListener("click", () => {
     document.body.classList.toggle("dark");

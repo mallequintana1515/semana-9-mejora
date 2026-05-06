@@ -91,3 +91,51 @@ function validateActivity(formData) {
     value: { type, name, unit, date, responsible, note, quantity }
   };
 }
+
+function validateExpense(formData) {
+  const errors = {};
+  const name = normalizeText(formData.name);
+  const category = normalizeText(formData.category);
+  const date = normalizeText(formData.date);
+  const responsible = normalizeText(formData.responsible);
+  const note = normalizeText(formData.note);
+  const amount = Number(formData.amount);
+  const allowedCategories = ["insumos", "transporte", "mano de obra", "servicios", "mantenimiento"];
+
+  if (name.length < 3) errors.expenseName = "Escriba un concepto de minimo 3 caracteres.";
+
+  if (!Number.isFinite(amount) || amount <= 0) {
+    errors.expenseAmount = "El valor del gasto debe ser mayor que cero.";
+  }
+
+  if (!category) {
+    errors.expenseCategory = "Seleccione una categoria.";
+  } else if (!allowedCategories.includes(category)) {
+    errors.expenseCategory = "Seleccione una categoria valida.";
+  }
+
+  if (!date) {
+    errors.expenseDate = "Seleccione una fecha.";
+  } else if (!isValidDateValue(date)) {
+    errors.expenseDate = "La fecha no es valida.";
+  } else if (isFutureDate(date)) {
+    errors.expenseDate = "La fecha no puede ser futura.";
+  }
+
+  if (responsible.length < 3) errors.expenseResponsible = "El responsable debe tener minimo 3 caracteres.";
+  if (note.length > 160) errors.expenseNote = "La observacion no puede superar 160 caracteres.";
+
+  return {
+    isValid: Object.keys(errors).length === 0,
+    errors,
+    value: {
+      type: "gasto",
+      name,
+      quantity: amount,
+      unit: "pesos",
+      date,
+      responsible,
+      note: note || `Categoria: ${category}`
+    }
+  };
+}

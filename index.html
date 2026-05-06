@@ -30,14 +30,9 @@
         </p>
         <div class="hero-actions">
           <a href="#registro" class="primary-btn">Registrar actividad</a>
-          <a href="#diagnostico" class="secondary-btn">Abrir diagnóstico</a>
+          <a href="#gastos" class="secondary-btn">Registrar gasto</a>
         </div>
       </div>
-      <aside class="status-card">
-        <span class="status-dot" id="systemStatusDot"></span>
-        <h2 id="systemStatusTitle">Sistema listo</h2>
-        <p id="systemStatusText">Ejecuta pruebas y revisa la consola del navegador con F12.</p>
-      </aside>
     </section>
   </header>
 
@@ -145,6 +140,66 @@
       </article>
     </section>
 
+    <section id="gastos" class="panel expense-panel">
+      <div class="section-title">
+        <p class="eyebrow">Control de gastos</p>
+        <h2>Registro de gastos de la finca</h2>
+        <p>Anota compras, pagos o servicios. Cada gasto se suma automaticamente en el dashboard.</p>
+      </div>
+
+      <form id="expenseForm" novalidate>
+        <div class="expense-grid">
+          <label>
+            Concepto del gasto
+            <input id="expenseName" name="name" type="text" placeholder="Ej: Compra de concentrado" required maxlength="80" />
+            <small class="field-error" data-error-for="expenseName"></small>
+          </label>
+
+          <label>
+            Valor
+            <input id="expenseAmount" name="amount" type="number" placeholder="Ej: 85000" required min="1" step="1" inputmode="decimal" />
+            <small class="field-error" data-error-for="expenseAmount"></small>
+          </label>
+
+          <label>
+            Categoria
+            <select id="expenseCategory" name="category" required>
+              <option value="">Seleccione...</option>
+              <option value="insumos">Insumos</option>
+              <option value="transporte">Transporte</option>
+              <option value="mano de obra">Mano de obra</option>
+              <option value="servicios">Servicios</option>
+              <option value="mantenimiento">Mantenimiento</option>
+            </select>
+            <small class="field-error" data-error-for="expenseCategory"></small>
+          </label>
+
+          <label>
+            Fecha
+            <input id="expenseDate" name="date" type="date" required />
+            <small class="field-error" data-error-for="expenseDate"></small>
+          </label>
+
+          <label>
+            Responsable
+            <input id="expenseResponsible" name="responsible" type="text" placeholder="Ej: Carlos" required maxlength="50" />
+            <small class="field-error" data-error-for="expenseResponsible"></small>
+          </label>
+
+          <label>
+            Observacion
+            <textarea id="expenseNote" name="note" maxlength="160" placeholder="Detalle opcional del gasto"></textarea>
+            <small class="field-error" data-error-for="expenseNote"></small>
+          </label>
+        </div>
+
+        <div class="form-actions">
+          <button class="primary-btn" type="submit">Guardar gasto</button>
+          <button id="btnResetExpenseForm" class="secondary-btn" type="button">Limpiar gasto</button>
+        </div>
+      </form>
+    </section>
+
     <section class="panel">
       <div class="section-title row-title">
         <div>
@@ -189,27 +244,6 @@
       <p id="emptyState" class="empty-state">No hay registros todavía. Carga datos de prueba o registra una actividad.</p>
     </section>
 
-    <section id="diagnostico" class="panel diagnostic-panel">
-      <div class="section-title">
-        <p class="eyebrow">DevTools</p>
-        <h2>Centro de diagnóstico</h2>
-        <p>
-          Usa estos botones para generar mensajes en consola, revisar datos y practicar depuración controlada.
-        </p>
-      </div>
-
-      <div class="diagnostic-grid">
-        <button id="btnSystemCheck" class="secondary-btn" type="button">Revisar sistema</button>
-        <button id="btnConsoleTable" class="secondary-btn" type="button">Ver datos en consola</button>
-        <button id="btnValidationTest" class="secondary-btn" type="button">Probar validaciones</button>
-        <button id="btnLocalStorage" class="secondary-btn" type="button">Revisar localStorage</button>
-        <button id="btnControlledError" class="danger-btn" type="button">Simular error controlado</button>
-      </div>
-
-      <div class="debug-output" id="debugOutput">
-        Esperando diagnóstico... Abre la consola con F12 para ver más detalles.
-      </div>
-    </section>
   </main>
 
   <footer>

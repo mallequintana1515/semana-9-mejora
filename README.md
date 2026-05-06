@@ -2,85 +2,127 @@
 
 ## 1. Proposito del proyecto
 
-Este proyecto es una mini aplicacion web educativa para practicar:
+Este proyecto es una mini aplicacion web para gestionar actividades de una finca o comunidad rural.
 
-- Pruebas y depuracion.
-- Consola del navegador.
-- Inspector de elementos.
-- Depurador de JavaScript.
-- Validaciones de formularios.
-- Integracion de HTML, CSS y JavaScript.
-- Almacenamiento local con `localStorage`.
-- Entrega incremental de una funcionalidad semanal.
-- Evidencias para Moodle o GitHub.
+Permite:
 
-El contexto del proyecto es una finca o comunidad rural que necesita registrar actividades productivas como produccion de leche, cosecha de maiz, gastos, inventario y mantenimiento.
+- Registrar actividades productivas.
+- Registrar gastos de la finca.
+- Validar los datos antes de guardarlos.
+- Guardar la informacion en el navegador usando `localStorage`.
+- Mostrar metricas de total de actividades, produccion, gastos y ultimo registro.
+- Consultar, filtrar, exportar y eliminar registros.
+- Visualizar actividades por tipo en un grafico.
 
 ---
 
-## 2. Que debes lograr en esta actividad
+## 2. Mejora aplicada
 
-Tu tarea es ejecutar el proyecto, explorar su estructura, probar sus funcionalidades, usar las herramientas del navegador y entregar evidencias de que el sistema funciona correctamente.
+La mejora principal agregada fue una seccion independiente para registrar gastos.
 
-Tambien deberas activar un error controlado y corregirlo siguiendo una ruta de depuracion.
+Antes, los gastos solo se podian registrar desde el formulario general seleccionando el tipo `Gasto`. Ahora la pagina tiene una parte especifica llamada **Registro de gastos de la finca**, con campos mas claros para este uso.
 
----
+Campos del nuevo formulario:
 
-## Entrega rapida
+| Campo | Para que sirve |
+|---|---|
+| Concepto del gasto | Nombre o descripcion corta del gasto. |
+| Valor | Dinero gastado en pesos. |
+| Categoria | Tipo de gasto: insumos, transporte, mano de obra, servicios o mantenimiento. |
+| Fecha | Dia en que se hizo el gasto. |
+| Responsable | Persona que registra o realizo el gasto. |
+| Observacion | Detalle opcional. |
 
-Si ya tienes el proyecto funcionando, esta es la ruta corta para cerrar la entrega:
+Cuando se guarda un gasto:
 
-1. Abre el proyecto con Live Server.
-2. Toma las capturas del 01 al 15 siguiendo la guia de abajo.
-3. Guarda todas las imagenes en la carpeta `evidencias/`.
-4. Verifica que el commit y el push a GitHub quedaron correctos.
-5. Comparte el enlace del repositorio en tu entrega.
-
-La guia detallada sigue abajo por si necesitas revisar cada paso con calma.
-
----
-
-## Guia paso a paso con pantallazos
-
-Usa esta secuencia para hacer la entrega con evidencias ordenadas.
-
-Tip: en Windows puedes tomar cada captura con `Win + Shift + S` y guardarla en la carpeta `evidencias/`.
-
-| Paso | Que hacer | Pantallazo sugerido |
-|---|---|---|
-| 1 | Abrir el proyecto en VS Code | `evidencias/01-vscode-abierto.png` |
-| 2 | Ejecutar `index.html` con Live Server | `evidencias/02-live-server.png` |
-| 3 | Ver la pagina principal cargada | `evidencias/03-pagina-inicial.png` |
-| 4 | Abrir DevTools con `F12` | `evidencias/04-devtools-abiertas.png` |
-| 5 | Entrar a la pestaña `Console` | `evidencias/05-console.png` |
-| 6 | Cargar datos de prueba | `evidencias/06-datos-prueba.png` |
-| 7 | Buscar por nombre y filtrar por tipo | `evidencias/07-filtro-busqueda.png` |
-| 8 | Ver los datos en consola con `console.table()` | `evidencias/08-console-table.png` |
-| 9 | Registrar una actividad valida | `evidencias/09-formulario-valido.png` |
-| 10 | Probar una validacion incorrecta | `evidencias/10-validacion-error.png` |
-| 11 | Revisar `Elements` o `Inspector` | `evidencias/11-inspector.png` |
-| 12 | Usar `Sources` y un breakpoint | `evidencias/12-debugger.png` |
-| 13 | Activar el error controlado | `evidencias/13-error-controlado.png` |
-| 14 | Revisar `Application > Local Storage` | `evidencias/14-localstorage.png` |
-| 15 | Mostrar la mejora aplicada al proyecto | `evidencias/15-mejora-final.png` |
-
-Si quieres ir mas rapido, sigue este orden de trabajo:
-
-1. Abre el proyecto.
-2. Ejecuta Live Server.
-3. Toma la captura de la pagina inicial.
-4. Haz las pruebas de consola.
-5. Haz las pruebas del formulario.
-6. Entra al inspector y al depurador.
-7. Corrige el error controlado.
-8. Toma la captura final de la mejora.
+- Se registra como tipo `gasto`.
+- La unidad queda como `pesos`.
+- Aparece en la tabla de registros.
+- Se suma automaticamente en la tarjeta **Gastos** del dashboard.
+- Tambien queda guardado en `localStorage`.
 
 ---
 
-## 3. Estructura del proyecto
+## 3. Cambios visuales realizados
+
+Se eliminaron estas partes de la interfaz:
+
+- La tarjeta del encabezado que decia **Sistema listo**.
+- El boton **Abrir diagnostico**.
+- La seccion **Centro de diagnostico** con sus botones de DevTools.
+
+Estos cambios se hicieron para que la pagina quedara mas limpia y enfocada en el registro de actividades y gastos.
+
+---
+
+## 4. Errores encontrados y corregidos
+
+Durante la actualizacion aparecieron errores relacionados con elementos que fueron eliminados del HTML.
+
+### Error 1: tarjeta "Sistema listo" eliminada
+
+Se borro del `index.html` la tarjeta que tenia estos elementos:
+
+```html
+systemStatusDot
+systemStatusTitle
+systemStatusText
+```
+
+Pero el archivo `js/ui.js` todavia intentaba actualizar esos elementos con la funcion `setSystemStatus()`.
+
+Correccion aplicada:
+
+```js
+function setSystemStatus(type, title, text) {
+  if (!elements.statusDot || !elements.statusTitle || !elements.statusText) return;
+
+  elements.statusDot.className = "status-dot";
+  if (type !== "ok") elements.statusDot.classList.add(type);
+  elements.statusTitle.textContent = title;
+  elements.statusText.textContent = text;
+}
+```
+
+Con esto, si esos elementos no existen, JavaScript no genera error.
+
+### Error 2: botones del diagnostico eliminados
+
+Se elimino la seccion **Centro de diagnostico**, pero `js/app.js` seguia buscando botones como:
+
+```js
+btnSystemCheck
+btnConsoleTable
+btnValidationTest
+btnLocalStorage
+btnControlledError
+```
+
+Eso podia causar errores porque los botones ya no estaban en el HTML.
+
+Correccion aplicada:
+
+- Se quitaron los `addEventListener` de esos botones en `js/app.js`.
+- Se elimino el boton **Abrir diagnostico** del encabezado.
+
+### Verificacion
+
+Se reviso la sintaxis de los archivos modificados con:
+
+```bash
+node --check js/app.js
+node --check js/ui.js
+node --check js/validators.js
+```
+
+Resultado: los archivos quedaron sin errores de sintaxis.
+
+---
+
+## 5. Estructura del proyecto
 
 ```txt
-agrocontrol-lab-pro-semana9/
+semana-9-mejora/
 ├── index.html
 ├── README.md
 ├── css/
@@ -105,95 +147,54 @@ agrocontrol-lab-pro-semana9/
 └── LICENSE
 ```
 
-### Funcion de cada archivo principal
+---
 
-| Archivo | Para que sirve |
+## 6. Funcion de cada archivo principal
+
+| Archivo | Funcion |
 |---|---|
 | `index.html` | Contiene la estructura visual de la pagina. |
-| `css/styles.css` | Define colores, botones, tarjetas, tabla, formulario y estilo general. |
+| `css/styles.css` | Define colores, botones, tarjetas, formularios, tabla y estilos generales. |
 | `css/responsive.css` | Ajusta la pagina para celular, tableta y computador. |
-| `js/config.js` | Guarda configuraciones generales del sistema. |
-| `js/database.js` | Guarda, lee, elimina y exporta datos usando `localStorage`. |
-| `js/validators.js` | Valida los datos del formulario antes de guardar. |
-| `js/ui.js` | Actualiza la tabla, metricas, mensajes y pantalla. |
-| `js/charts.js` | Dibuja el grafico usando `canvas`. |
-| `js/debug-panel.js` | Contiene botones de diagnostico y el error controlado. |
-| `js/app.js` | Conecta todos los modulos y escucha los eventos de la pagina. |
+| `js/app.js` | Conecta eventos de formularios, botones, filtros y acciones principales. |
+| `js/ui.js` | Actualiza la tabla, metricas, formularios y pantalla. |
+| `js/validators.js` | Valida actividades y gastos antes de guardar. |
+| `js/database.js` | Guarda, lee, elimina y exporta registros usando `localStorage`. |
+| `js/charts.js` | Dibuja el grafico de actividades por tipo. |
+| `js/config.js` | Guarda configuraciones generales. |
+| `js/seed-data.js` | Carga datos de prueba. |
+| `js/debug-panel.js` | Queda en el proyecto, pero la seccion visual de diagnostico fue retirada. |
 
 ---
 
-## 4. Como abrir el proyecto en VS Code
+## 7. Como ejecutar el proyecto
 
-1. Descarga y descomprime el archivo `.zip`.
-2. Abre Visual Studio Code.
-3. Selecciona **File > Open Folder** o **Archivo > Abrir carpeta**.
-4. Elige la carpeta `agrocontrol-lab-pro-semana9`.
-5. Verifica que puedas ver las carpetas `css`, `js`, `data` y `evidencias`.
+1. Abrir la carpeta del proyecto en Visual Studio Code.
+2. Abrir el archivo `index.html`.
+3. Ejecutarlo con la extension **Live Server**.
+4. Verificar que la pagina cargue correctamente en el navegador.
 
----
-
-## 5. Como ejecutar el proyecto con Live Server
-
-1. Instala la extension **Live Server** en VS Code si no la tienes.
-2. Abre el archivo `index.html`.
-3. Haz clic derecho dentro del archivo.
-4. Selecciona **Open with Live Server**.
-5. El navegador debe abrir una direccion parecida a:
+Direccion esperada:
 
 ```txt
 http://127.0.0.1:5501/index.html
 ```
 
-Si la pagina carga, ya puedes empezar las pruebas.
-
 ---
 
-## 6. Ruta de exploracion del estudiante
+## 8. Pruebas recomendadas
 
-Sigue este orden:
+### Prueba de actividad
 
-1. Abre el proyecto en VS Code.
-2. Ejecuta `index.html` con Live Server.
-3. Observa la pagina principal.
-4. Presiona `F12` para abrir las herramientas del navegador.
-5. Entra a la pestana **Console**.
-6. Entra a la pestana **Elements** o **Inspector**.
-7. Entra a la pestana **Sources** para usar el depurador.
-8. Entra a la pestana **Application > Local Storage** para revisar la base local.
-9. Registra actividades validas e invalidas.
-10. Toma capturas para la entrega.
+Registrar una actividad productiva con datos validos:
 
----
-
-## 7. Prueba basica de funcionamiento
-
-Realiza esta prueba:
-
-1. Haz clic en **Cargar datos de prueba**.
-2. Observa que se actualizan:
-   - Las tarjetas del dashboard.
-   - La tabla de registros.
-   - El grafico de actividades por tipo.
-3. Escribe en el buscador el nombre `Juan`.
-4. Cambia el filtro por tipo de actividad.
-5. Haz clic en **Ver datos en consola**.
-6. Abre la consola y verifica que aparece una tabla con los registros.
-
-Resultado esperado: el sistema debe mostrar datos, filtrar registros y no presentar errores criticos en consola.
-
----
-
-## 8. Prueba del formulario
-
-Registra una actividad valida:
-
-| Campo | Valor de ejemplo |
+| Campo | Ejemplo |
 |---|---|
 | Tipo | Produccion de leche |
-| Nombre | Ordeño tarde |
+| Nombre | Ordeno tarde |
 | Cantidad | 28 |
 | Unidad | Litros |
-| Fecha | Fecha actual o anterior |
+| Fecha | Fecha actual |
 | Responsable | Ana |
 | Observacion | Produccion registrada correctamente |
 
@@ -202,227 +203,63 @@ Resultado esperado:
 - El registro aparece en la tabla.
 - El dashboard se actualiza.
 - El grafico se actualiza.
-- La consola muestra informacion del envio del formulario.
-- Si recargas la pagina, el dato permanece guardado.
+- El dato permanece despues de recargar la pagina.
+
+### Prueba de gastos
+
+Registrar un gasto con datos validos:
+
+| Campo | Ejemplo |
+|---|---|
+| Concepto | Compra de concentrado |
+| Valor | 85000 |
+| Categoria | Insumos |
+| Fecha | Fecha actual |
+| Responsable | Carlos |
+| Observacion | Compra para alimentacion |
+
+Resultado esperado:
+
+- El gasto aparece en la tabla.
+- La tarjeta **Gastos** aumenta.
+- El gasto queda guardado en `localStorage`.
+
+### Pruebas de validacion
+
+| Caso | Resultado esperado |
+|---|---|
+| Campos vacios | Muestra mensajes de error. |
+| Cantidad o valor en cero | El sistema rechaza el registro. |
+| Fecha futura | El sistema muestra error. |
+| Responsable con menos de 3 caracteres | El sistema muestra error. |
+| Leche en kilos | El sistema pide litros. |
+| Gasto en litros desde el formulario general | El sistema pide pesos. |
 
 ---
 
-## 9. Pruebas de validacion
+## 9. Evidencias sugeridas
 
-Prueba casos incorrectos:
+Guardar capturas en la carpeta `evidencias/`.
 
-| Caso | Accion | Resultado esperado |
-|---|---|---|
-| Campos vacios | Enviar el formulario vacio | Deben aparecer mensajes de error. |
-| Cantidad cero | Escribir `0` en cantidad | El sistema debe rechazar el registro. |
-| Fecha futura | Seleccionar una fecha posterior a hoy | El sistema debe mostrar error. |
-| Responsable corto | Escribir solo `Lu` | El sistema debe pedir minimo 3 caracteres. |
-| Leche en kilos | Tipo leche y unidad kilos | El sistema debe pedir litros. |
-| Gasto en litros | Tipo gasto y unidad litros | El sistema debe pedir pesos. |
-
----
-
-## 10. Uso de la consola
-
-Abre la consola con `F12 > Console`.
-
-Acciones recomendadas:
-
-1. Clic en **Revisar sistema**.
-2. Clic en **Ver datos en consola**.
-3. Clic en **Probar validaciones**.
-4. Clic en **Revisar localStorage**.
-
-Debes observar mensajes como:
-
-```js
-console.log("Actividades registradas:", activities.length);
-console.table(activities);
-console.warn("Errores encontrados:", result.errors);
-```
-
-La consola sirve para observar datos internos, errores, advertencias y resultados de prueba.
-
----
-
-## 11. Uso del inspector
-
-Abre `F12 > Elements` o `Inspector`.
-
-Realiza estas acciones:
-
-1. Selecciona el boton **Guardar actividad**.
-2. Revisa sus clases CSS.
-3. Cambia temporalmente el texto o color desde el inspector.
-4. Selecciona el formulario y revisa su `id`.
-5. Selecciona una tarjeta del dashboard y revisa sus estilos.
-
-Importante: los cambios hechos desde el inspector son temporales. Si quieres conservar un cambio, debes hacerlo en `css/styles.css` o `index.html`.
-
----
-
-## 12. Uso del depurador
-
-Abre `F12 > Sources`.
-
-Ruta recomendada:
-
-1. Busca el archivo `js/validators.js`.
-2. Ubica la funcion `validateActivity`.
-3. Pon un breakpoint en esta linea:
-
-```js
-const quantity = Number(formData.quantity);
-```
-
-4. Regresa a la pagina.
-5. Envia el formulario.
-6. Observa como el navegador pausa el codigo.
-7. Revisa el valor de `formData`, `quantity` y `errors`.
-8. Usa los botones de paso a paso del depurador.
-
-El depurador sirve para revisar el comportamiento del codigo linea por linea.
-
----
-
-## 13. Reto de depuracion controlado
-
-El proyecto incluye un error intencional para practicar.
-
-### Como activarlo
-
-1. Abre la consola con `F12`.
-2. Haz clic en el boton **Simular error controlado**.
-3. Observa el error en consola.
-4. La consola debe indicar un problema relacionado con una funcion que no existe.
-
-### Donde esta el error
-
-Abre el archivo:
-
-```txt
-js/debug-panel.js
-```
-
-Busca esta funcion:
-
-```js
-function simulateControlledError() {
-```
-
-Al final encontraras una linea como esta:
-
-```js
-funcionQueNoExisteParaPracticarDebugger();
-```
-
-### Como corregirlo
-
-Tienes dos opciones:
-
-Opcion A: comentar la linea del error:
-
-```js
-// funcionQueNoExisteParaPracticarDebugger();
-```
-
-Opcion B: cambiarla por una funcion real:
-
-```js
-systemCheck();
-```
-
-Despues de corregir:
-
-1. Guarda el archivo.
-2. Recarga la pagina.
-3. Vuelve a hacer clic en **Simular error controlado**.
-4. Comprueba que la consola ya no muestra ese error.
-
----
-
-## 14. Feature semanal sugerida
-
-Ademas de probar y depurar, debes proponer una mejora pequena.
-
-Elige una:
-
-### Opcion A: Mejora visual
-
-Cambia colores, tamanos o distribucion de alguna seccion en `css/styles.css`.
-
-### Opcion B: Mejora de validacion
-
-Agrega una regla nueva en `js/validators.js`.
-
-Ejemplo: impedir que la observacion tenga menos de 5 caracteres.
-
-### Opcion C: Mejora funcional
-
-Agrega una nueva opcion de tipo de actividad en el formulario.
-
-Ejemplo:
-
-```html
-<option value="riego">Riego</option>
-```
-
-Luego debes agregar su nombre en `js/charts.js` dentro de `TYPE_LABELS`.
-
-### Opcion D: Mejora de usabilidad
-
-Cambia un texto, ayuda, mensaje o instruccion para que el sistema sea mas claro para el usuario.
-
----
-
-## 15. Evidencias que debes guardar
-
-Guarda tus capturas dentro de la carpeta `evidencias/` usando este mismo orden:
+Capturas recomendadas:
 
 ```txt
 01-vscode-abierto.png
 02-live-server.png
 03-pagina-inicial.png
-04-devtools-abiertas.png
-05-console.png
-06-datos-prueba.png
-07-filtro-busqueda.png
-08-console-table.png
-09-formulario-valido.png
-10-validacion-error.png
-11-inspector.png
-12-debugger.png
-13-error-controlado.png
-14-localstorage.png
-15-mejora-final.png
+04-formulario-actividad.png
+05-formulario-gastos.png
+06-gasto-guardado.png
+07-dashboard-actualizado.png
+08-tabla-registros.png
+09-validacion-error.png
+10-localstorage.png
+11-mejora-final.png
 ```
-
-Si necesitas una evidencia para GitHub o Moodle, agrega una captura extra del repositorio publicado al final.
 
 ---
 
-## 16. Como subir el proyecto a GitHub
-
-Desde la terminal de VS Code, dentro de la carpeta del proyecto:
-
-```bash
-git init
-git add .
-git commit -m "Entrega Semana 9 - AgroControl Lab Pro"
-git branch -M main
-git remote add origin URL_DEL_REPOSITORIO
-git push -u origin main
-```
-
-Reemplaza `URL_DEL_REPOSITORIO` por la URL de tu repositorio en GitHub.
-
-Si no usas GitHub, entrega el proyecto comprimido en Moodle.
-
----
-
-## 17. Checklist de entrega
-
-Marca cada punto antes de entregar:
+## 10. Checklist de entrega
 
 ### Ejecucion
 
@@ -433,64 +270,35 @@ Marca cada punto antes de entregar:
 
 ### Funcionalidad
 
-- [ ] Cargue datos de prueba.
 - [ ] Registre una actividad valida.
+- [ ] Registre un gasto valido.
 - [ ] Los datos aparecen en la tabla.
 - [ ] El dashboard se actualiza.
 - [ ] El grafico se actualiza.
-- [ ] Los datos permanecen despues de recargar la pagina.
+- [ ] Los datos permanecen despues de recargar.
 
 ### Validaciones
 
 - [ ] Probe campos vacios.
-- [ ] Probe cantidad cero o negativa.
+- [ ] Probe cantidad o valor en cero.
 - [ ] Probe fecha futura.
 - [ ] Probe responsable con menos de 3 caracteres.
-- [ ] Probe combinaciones incorrectas como leche en kilos o gasto en litros.
-
-### Depuracion
-
-- [ ] Use la consola del navegador.
-- [ ] Use el inspector de elementos.
-- [ ] Use el depurador con al menos un breakpoint.
-- [ ] Active el error controlado.
-- [ ] Corrigi el error controlado.
+- [ ] Probe combinaciones incorrectas de tipo y unidad.
 
 ### Entrega
 
 - [ ] Guarde capturas en la carpeta `evidencias`.
-- [ ] Realice una mejora pequena al proyecto.
-- [ ] Subi el proyecto a GitHub o lo comprimi para Moodle.
+- [ ] Documente la mejora aplicada.
+- [ ] Documente los errores corregidos.
+- [ ] Subi el proyecto a GitHub o lo entregue comprimido.
 
 ---
 
-## 18. Rubrica sugerida
+## 11. Resumen final
 
-| Criterio | Descripcion | Valor |
-|---|---|---:|
-| Funcionalidad incremental | La mejora semanal funciona correctamente. | 25% |
-| Validaciones | Los datos se validan antes de guardar. | 20% |
-| Integracion tecnica | HTML, CSS, JavaScript y localStorage funcionan juntos. | 20% |
-| Depuracion | Usa consola, inspector y depurador con evidencia. | 15% |
-| Usabilidad y diseno | La interfaz es clara, ordenada y facil de usar. | 10% |
-| Entrega y documentacion | Incluye capturas, checklist y repositorio o ZIP. | 10% |
-| Total |  | 100% |
+La version actual del proyecto queda enfocada en dos funciones principales:
 
----
+1. Registrar actividades productivas.
+2. Registrar gastos de la finca.
 
-## 19. Preguntas de reflexion
-
-Responde brevemente:
-
-1. Que error encontraste y como lo corregiste?
-2. Para que te sirvio la consola?
-3. Que revisaste con el inspector?
-4. Que variable observaste con el depurador?
-5. Que mejora agregaste al proyecto?
-6. Como podria usarse este sistema en una finca, colegio o comunidad rural?
-
----
-
-## 20. Recomendacion final
-
-No entregues solo capturas. Entrega una version funcional del proyecto. La idea de esta semana es demostrar que sabes probar, depurar, validar, corregir y presentar una mejora integrada.
+Tambien se limpiaron partes que ya no se necesitaban y se corrigieron errores de JavaScript causados por elementos eliminados del HTML.
